@@ -21,7 +21,7 @@ const page = (await getEntry('pages', 'research'))!.data as any;
 </BaseLayout>
 <style>
   .overview { padding-top: var(--section-y); padding-bottom: var(--section-y); }
-  .overview-lede { max-width: 52ch; margin: 0 0 1.5rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.45; font-weight: 500; }
+  .overview-lede { max-width: 52ch; margin: 0 auto 1.75rem; text-align: center; text-wrap: balance; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.45; font-weight: 500; }
   /* Numbered: the intro sentence counts them ("two major questions"). */
   .question-pair { list-style: none; counter-reset: question; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem var(--block-gap); }
   .question-pair li { counter-increment: question; display: grid; grid-template-columns: auto 1fr; gap: .5rem; padding-top: .85rem; border-top: 6px solid var(--orange); font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 700; line-height: 1.28; letter-spacing: -.01em; }
