@@ -6,8 +6,8 @@ approach: We are quantum-chemical engineers using and developing computational
   methods to discover how materials react when pushed to their limits. Our
   research program is organized around two major questions.
 questions:
-  - What new reaction chemistry becomes possible when electrons are confined
-    to the void spaces of a material?
+  - What new reaction chemistry becomes possible when electrons occupy the
+    void spaces of a material?
   - How do materials evolve and decompose when pushed to extreme temperatures
     and pressures?
 crosscutting: Underpinning both questions, we develop electron-aware and

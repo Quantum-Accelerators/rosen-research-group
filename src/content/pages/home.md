@@ -9,7 +9,7 @@ researchText: "We study the emergent reactivity of confined electrons, the dynam
 areasTitle: "Core research areas"
 areas:
   - title: "Emergent reactivity from confined electrons"
-    text: "What new reaction chemistry becomes possible when electrons occupy the void spaces of a material, from pore bands to electron-rich vacancies?"
+    text: "What new reaction chemistry becomes possible when electrons occupy the void spaces of a material?"
   - title: "Material dynamics under extreme conditions"
     text: "What governs how a material responds to high temperatures and pressures, including the reactions that drive thermal decomposition and pyrolysis?"
   - title: "Electron-aware and high-fidelity machine learning models for reactive materials"
