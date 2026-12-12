@@ -2,17 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
 const page = (await getEntry('pages', 'teaching'))!.data as any;
 ---
-<BaseLayout title={page.title}><PageHero title={page.title} intro={page.intro} />
-{page.courses.map((course: any, index: number) => (
-  <section class:list={['container', 'course', { 'rule-top': index > 0 }]}>
-    <div><h2>{course.title}</h2><p class="course-meta">{course.code}<br />Taught {course.semesters}</p></div>
-    <div class="prose">{course.paragraphs.map((text: string) => <p>{text}</p>)}<a class="text-link" href={course.url}>Course details ↗</a></div>
-  </section>
-))}
+<BaseLayout title={page.title}><PageHero title={page.title} intro={page.intro} hidden />
+<section class="container courses">
+  {page.courses.map((course: any) => (
+    <article class="course">
+      <h2>{course.title}</h2>
+      <p class="course-meta">{course.code}<br />{course.semesters}</p>
+      <div class="prose">{course.paragraphs.map((text: string) => <p>{text}</p>)}<a class="text-link" href={course.url}>Course details ↗</a></div>
+    </article>
+  ))}
+</section>
 </BaseLayout>
 <style>
-  .course { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .course h2 { margin-bottom: .75rem; }
-  .course-meta { margin: 0; color: var(--grey); font-weight: 500; }
-  @media (max-width: 800px) { .course { grid-template-columns: 1fr; } }
+  /* Courses sit side by side, two per row, and stack on narrow screens. */
+  .courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--section-y) var(--block-gap); padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .course { padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .course h2 { margin-bottom: .5rem; }
+  .course-meta { margin: 0 0 1rem; color: var(--grey); font-weight: 500; }
+  @media (max-width: 800px) { .courses { grid-template-columns: 1fr; } }
 </style>

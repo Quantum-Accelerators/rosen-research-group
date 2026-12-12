@@ -7,7 +7,7 @@ const photos = [
   { src: '/images/first-group-photo-january-2025.jpg', alt: 'The first Rosen Research Group photo', caption: 'First group photo (Jan. 2025)' },
 ];
 ---
-<BaseLayout title="Members"><PageHero title="Members" />
+<BaseLayout title="Members"><PageHero title="Members" hidden />
 <section class="section"><div class="container portrait-grid">{people.map(person => <article class="person"><a class="portrait-link" href={`/people/${person.slug}`} tabindex="-1" aria-hidden="true"><img src={`/images/${person.image}`} alt="" loading="lazy" /></a><h2><a href={`/people/${person.slug}`}>{person.name}</a></h2><p>{person.role}</p></article>)}</div></section>
 <section class="section group-photos" aria-labelledby="photos-heading"><div class="container rule-top"><h2 id="photos-heading">Group photos</h2><div class="photo-grid">{photos.map(photo => <figure><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{photo.caption}</figcaption></figure>)}</div></div></section>
 </BaseLayout>
@@ -16,7 +16,7 @@ const photos = [
   .person h2 a { text-decoration: none; }
   .person h2 a:hover { text-decoration: underline; }
   .group-photos { padding-top: 0; }
-  .group-photos .container { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
+  .group-photos .container { padding-top: var(--section-y); }
   .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
   .photo-grid figure { margin: 0; }
   .photo-grid img { display: block; width: 100%; height: auto; }

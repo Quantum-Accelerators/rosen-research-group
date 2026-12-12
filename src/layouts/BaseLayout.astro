@@ -29,7 +29,7 @@ const isActive = (url: string) => path === url || path === url + '/' || path.sta
         <a href={site.departmentUrl}>{site.department}</a>
       </div>
       <div class="container nav-shell">
-        <a class="brand" href="/"><img src={`${baseUrl}images/quacc-duck.png`} alt="" width="40" height="40" /><span>{site.brand}</span></a>
+        <a class="brand" href="/"><img src={`${baseUrl}images/quacc-duck.png`} alt="" width="34" height="34" /><span>{site.brand}</span></a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation">Menu</button>
         <nav id="main-navigation" aria-label="Main navigation">
           {nav.map((item: any) => {
@@ -63,28 +63,28 @@ const isActive = (url: string) => path === url || path === url + '/' || path.sta
     </footer>
     <style>
       .site-header { border-top: 6px solid var(--orange); border-bottom: 1px solid var(--ink); background: var(--paper); position: relative; z-index: 10; }
-      .utility { display: flex; justify-content: space-between; gap: 1rem; padding-top: .55rem; font-size: .82rem; color: var(--grey); }
+      .utility { display: flex; justify-content: space-between; gap: 1rem; padding-top: .35rem; font-size: .78rem; color: var(--grey); }
       .utility a { text-decoration: none; }
       .utility a:hover { text-decoration: underline; color: var(--ink); }
-      .nav-shell { display: flex; align-items: center; gap: 2rem; padding-top: .9rem; padding-bottom: .9rem; }
-      .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; white-space: nowrap; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
-      .brand img { width: 40px; height: 40px; object-fit: contain; }
+      .nav-shell { display: flex; align-items: center; gap: 2rem; padding-top: .45rem; padding-bottom: .5rem; }
+      .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; white-space: nowrap; font-size: 1.1rem; font-weight: 800; letter-spacing: -.01em; }
+      .brand img { width: 34px; height: 34px; object-fit: contain; }
       .nav-shell nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .15rem 1.25rem; margin-left: auto; }
-      .nav-shell nav a { padding: .5rem 0; font-size: .95rem; font-weight: 500; text-decoration: none; box-shadow: inset 0 -3px 0 transparent; }
+      .nav-shell nav a { padding: .55rem 0; font-size: .93rem; font-weight: 500; text-decoration: none; box-shadow: inset 0 -3px 0 transparent; }
       .nav-shell nav a:hover { box-shadow: inset 0 -3px 0 var(--ink); }
       .nav-shell nav a.active { font-weight: 700; box-shadow: inset 0 -3px 0 var(--orange); }
       .menu-button { display: none; margin-left: auto; padding: .5rem .9rem; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 3px; font: 600 .95rem var(--sans); cursor: pointer; }
       .menu-button[aria-expanded='true'] { background: var(--ink); color: #fff; }
 
-      .site-footer { margin-top: clamp(3rem, 6vw, 5rem); background: var(--ink); color: #fff; padding: clamp(2.5rem, 5vw, 3.5rem) 0 1.5rem; }
-      .footer-main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 3rem; padding-bottom: 2rem; }
-      .footer-name { display: inline-block; font-size: 1.35rem; font-weight: 800; text-decoration: none; margin-bottom: .5rem; }
+      .site-footer { margin-top: calc(var(--section-y) * 1.25); background: var(--ink); color: #fff; padding: var(--section-y) 0 1.25rem; }
+      .footer-main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; padding-bottom: 1.5rem; }
+      .footer-name { display: inline-block; font-size: 1.2rem; font-weight: 800; text-decoration: none; margin-bottom: .5rem; }
       .footer-id p { margin: 0 0 .75rem; color: #bdbdbd; }
       .footer-id address { font-style: normal; color: #bdbdbd; font-size: .93rem; line-height: 1.5; }
-      .footer-links { display: grid; grid-template-columns: repeat(3, max-content); gap: .6rem 2.5rem; align-content: start; justify-content: end; }
+      .footer-links { display: grid; grid-template-columns: repeat(3, max-content); gap: .35rem 2.5rem; align-content: start; justify-content: end; }
       .footer-links a { text-decoration: none; font-weight: 500; padding: .2rem 0; }
       .footer-links a:hover { text-decoration: underline; }
-      .footer-legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-top: 1.25rem; --rule-color: #3d3d3d; color: #bdbdbd; font-size: .82rem; }
+      .footer-legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-top: 1rem; --rule-color: #3d3d3d; color: #bdbdbd; font-size: .82rem; }
       .footer-legal p { margin: 0; }
       .footer-legal nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
       .footer-legal a { color: #bdbdbd; }

@@ -17,7 +17,7 @@ const { person } = Astro.props;
 </div></section>
 </BaseLayout>
 <style>
-  .member-profile { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+  .member-profile { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 2rem var(--block-gap); align-items: start; }
   .member-profile > img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   .facts { margin: 0; border-top: 1px solid var(--ink); }
   .facts dt { margin-top: 1rem; color: var(--grey); font-size: .88rem; font-weight: 600; }

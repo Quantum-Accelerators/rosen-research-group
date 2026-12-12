@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
 const page = (await getEntry('pages', 'handbook'))!.data as any;
 ---
-<BaseLayout title={page.title}><PageHero title={page.title} />
+<BaseLayout title={page.title}><PageHero title={page.title} hidden />
 <section class="container logistics">
   <h2>{page.logisticsTitle}</h2>
   <div><p>{page.logisticsText}</p><a class="button" href={page.handbookUrl}>Open the group handbook ↗</a></div>
@@ -13,7 +13,7 @@ const page = (await getEntry('pages', 'handbook'))!.data as any;
 </section>
 </BaseLayout>
 <style>
-  .logistics, .values-section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .logistics, .values-section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem var(--block-gap); padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .logistics p { max-width: 56ch; font-size: 1.15rem; line-height: 1.5; }
   .values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); margin: 0; }
   .values div { padding-top: .9rem; border-top: 1px solid var(--rule); }

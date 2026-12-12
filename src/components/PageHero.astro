@@ -1,6 +1,12 @@
 ---
-// Page header. `eyebrow` is kept for compatibility with existing content and
-// shown as a plain line under the title instead of a caps label above it.
-const { eyebrow, meta = eyebrow, title, intro, showIntro = false } = Astro.props;
+// Page header.
+// - `hidden`: for pages reached from the main navigation. The active tab already
+//   shows where you are, so the title is kept only for screen readers (the page
+//   still has one h1 and a <title>, as WCAG expects).
+// - `eyebrow` is kept for compatibility with existing content and is shown as a
+//   plain line under the title.
+const { eyebrow, meta = eyebrow, title, intro, showIntro = false, hidden = false } = Astro.props;
 ---
-<header class="page-hero"><div class="container"><h1>{title}</h1>{meta && <p class="meta">{meta}</p>}{showIntro && intro && <p class="lede">{intro}</p>}</div></header>
+{hidden
+  ? <h1 class="visually-hidden">{title}</h1>
+  : <header class="page-hero"><div class="container"><h1>{title}</h1>{meta && <p class="meta">{meta}</p>}{showIntro && intro && <p class="lede">{intro}</p>}</div></header>}

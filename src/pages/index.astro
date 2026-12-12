@@ -2,119 +2,79 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
 import news from '../data/news.json';
-import publications from '../data/publications.json';
 
 const page = (await getEntry('pages', 'home'))!.data as any;
 const baseUrl = import.meta.env.BASE_URL;
 const headline = [page.heroTitle, page.heroAccent].filter(Boolean).join(' ');
-
-// Latest published papers, shown as title + journal + year.
-const recentPapers = publications
-  .filter((publication) => publication.status === 'published')
-  .slice(0, 4)
-  .map((publication) => {
-    const journal = publication.citation.match(/_([^_]+)_/)?.[1] ?? '';
-    const year = publication.citation.match(/\((\d{4})\)/)?.[1];
-    const when = year ?? (/in press/i.test(publication.citation) ? 'in press' : '');
-    return { ...publication, journal, when };
-  });
 ---
 
 <BaseLayout>
-  <section class="intro container">
-    <h1>{headline}</h1>
-    <p class="intro-text">{page.heroIntro}</p>
-    <p class="intro-actions"><a class="button" href="/research">Our research</a><a class="text-link" href="/positions">Open positions</a></p>
+  <section class="hero">
+    <img class="hero-image" src={`${baseUrl}images/holder-exterior.jpg`} alt="" fetchpriority="high" />
+    <div class="container hero-copy">
+      <h1>{headline}</h1>
+      <p>{page.heroIntro}</p>
+      <a class="button" href="/research">Explore our research</a>
+    </div>
   </section>
 
-  <section class="questions container" aria-labelledby="questions-heading">
-    <h2 id="questions-heading">{page.areasTitle}</h2>
-    <ul class="question-list">
+  <section class="container areas" aria-labelledby="areas-heading">
+    <h2 id="areas-heading">{page.areasTitle}</h2>
+    <div class="area-grid">
       {page.areas.map((area: any, index: number) => (
-        <li>
-          <a href={`/research#area-${index + 1}`}>
-            <span class="question">{area.text}</span>
-            <span class="area-name">{area.title}</span>
-          </a>
-        </li>
+        <article>
+          <h3><a href={`/research#area-${index + 1}`}>{area.title}</a></h3>
+          <p>{area.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container latest rule-top" aria-labelledby="news-heading">
+    <div>
+      <h2 id="news-heading">{page.latestTitle}</h2>
+      <a class="button ghost" href="/news">View all news</a>
+    </div>
+    <ul class="news-short">
+      {news.slice(0, 5).map((item) => (
+        <li><span class="date">{item.date}</span><a href={item.path}>{item.title}</a></li>
       ))}
     </ul>
-  </section>
-
-  <section class="updates container rule-top">
-    <div class="papers">
-      <h2>Recent papers</h2>
-      <ol class="paper-list">
-        {recentPapers.map((paper) => (
-          <li>
-            <h3>{paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}</h3>
-            <p>{paper.journal && <cite>{paper.journal}</cite>}{paper.when && <>{paper.journal ? ', ' : ''}{paper.when}</>}</p>
-          </li>
-        ))}
-      </ol>
-      <p><a class="text-link" href="/publications">All {publications.length} publications</a></p>
-    </div>
-    <div class="news">
-      <h2>{page.latestTitle}</h2>
-      <ul class="news-short">
-        {news.slice(0, 5).map((item) => (
-          <li><span class="date">{item.date}</span><a href={item.path}>{item.title}</a></li>
-        ))}
-      </ul>
-      <p><a class="text-link" href="/news">All news</a></p>
-    </div>
-  </section>
-
-  <section class="group container rule-top" aria-labelledby="join-heading">
-    <figure class="group-photo">
-      <img src={`${baseUrl}images/group-selfie-january-2026.jpg`} alt="Members of the Rosen Research Group together in January 2026" loading="lazy" />
-      <figcaption>The group in January 2026. <a class="text-link" href="/members">Meet the members</a></figcaption>
-    </figure>
-    <div class="join">
-      <h2 id="join-heading">{page.joinTitle}</h2>
-      <p>{page.joinText}</p>
-      <a class="button ghost" href="/positions">How to apply</a>
-    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .intro { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .intro h1 { max-width: 15ch; font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1; letter-spacing: -.03em; }
-  .intro-text { max-width: 44ch; margin: 1.5rem 0 2rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
-  .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 0; }
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(320px, 44vh, 440px); background: var(--ink); color: #fff; overflow: hidden; }
+  .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Darkens the photo behind the text so white type keeps at least 4.5:1 contrast. */
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .8) 50%, rgba(0, 0, 0, .7) 68%, rgba(0, 0, 0, .15) 100%); }
+  .hero-copy { position: relative; z-index: 1; width: 100%; padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: clamp(2rem, 4vw, 2.75rem); }
+  .hero h1 { max-width: 30ch; color: #fff; font-size: clamp(2.1rem, 3.9vw, 3.2rem); line-height: 1.04; letter-spacing: -.026em; }
+  .hero p { max-width: 46ch; margin: .9rem 0 1.25rem; color: #fff; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; }
+  .hero .button:focus-visible { outline-color: #fff; }
 
-  /* The research questions are the page's one large typographic moment. */
-  .questions { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem 3rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
-  .questions h2 { font-size: 1.15rem; letter-spacing: 0; padding-top: 1.1rem; border-top: 6px solid var(--orange); margin: 0; align-self: start; }
-  .question-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-  .question-list li { border-bottom: 1px solid var(--rule); }
-  .question-list a { display: block; padding: 1.4rem 0 1.5rem; text-decoration: none; }
-  .question { display: block; max-width: 34ch; font-size: clamp(1.35rem, 2.35vw, 2rem); font-weight: 600; line-height: 1.22; letter-spacing: -.015em; text-wrap: pretty; }
-  .area-name { display: block; margin-top: .7rem; color: var(--orange-text); font-size: .98rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  .question-list a:hover .question { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .areas { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); }
+  .area-grid article { padding-top: .85rem; border-top: 6px solid var(--orange); }
+  .area-grid h3 { font-size: 1.15rem; line-height: 1.3; }
+  .area-grid h3 a { text-decoration: none; }
+  .area-grid h3 a:hover { text-decoration: underline; }
+  .area-grid p { margin: 0; color: var(--grey); }
 
-  .updates { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .paper-list, .news-short { list-style: none; margin: 0 0 1.25rem; padding: 0; }
-  .paper-list li { padding: 0 0 1.1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
-  .paper-list h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.4; margin: 0 0 .3rem; }
-  .paper-list h3 a { text-decoration: none; }
-  .paper-list h3 a:hover { text-decoration: underline; }
-  .paper-list p { margin: 0; color: var(--grey); font-size: .93rem; }
-  .paper-list cite { font-style: italic; }
-  .news-short li { display: grid; gap: .15rem; padding: 0 0 .95rem; margin-bottom: .95rem; border-bottom: 1px solid var(--rule); }
-  .news-short .date { color: var(--grey); font-size: .88rem; }
+  .latest { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem var(--block-gap); padding-top: var(--section-y); }
+  .news-short { list-style: none; margin: 0; padding: 0; }
+  .news-short li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+  .news-short li:first-child { padding-top: .2rem; }
+  .news-short .date { color: var(--grey); font-size: .88rem; font-variant-numeric: tabular-nums; padding-top: .1rem; }
   .news-short a { font-weight: 500; line-height: 1.4; text-decoration: none; }
   .news-short a:hover { text-decoration: underline; }
 
-  .group { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: end; padding-top: clamp(2.5rem, 5vw, 4rem); }
-  .group-photo { margin: 0; }
-  .group-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 35%; }
-  .group-photo figcaption { margin-top: .75rem; color: var(--grey); font-size: .93rem; }
-  .join p { max-width: 42ch; }
-
   @media (max-width: 860px) {
-    .questions, .updates, .group { grid-template-columns: 1fr; }
-    .questions h2 { border-top-width: 4px; }
+    .area-grid, .latest { grid-template-columns: 1fr; }
+    .latest .button { margin-bottom: .5rem; }
+  }
+  @media (max-width: 520px) {
+    .hero::after { background: rgba(0, 0, 0, .72); }
+    .news-short li { grid-template-columns: 1fr; gap: .1rem; }
   }
 </style>

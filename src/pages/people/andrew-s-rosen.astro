@@ -1,11 +1,15 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro'; import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro'; import { getEntry, render } from 'astro:content';
 const entry = (await getEntry('pages', 'andrew-s-rosen'))!;
 const page = entry.data as any;
 const { Content } = await render(entry);
 ---
-<BaseLayout title={page.name}><PageHero title={page.name} meta={page.intro} />
+<BaseLayout title={page.name}>
 <section class="section"><div class="container profile">
+  <header class="profile-head">
+    <h1>{page.name}</h1>
+    <p class="position">{page.intro}</p>
+  </header>
   <aside>
     <img class="portrait" src={page.image} alt={page.name} />
     <a class="button cv-button" href={page.cvUrl}>Curriculum vitae (PDF)</a>
@@ -23,18 +27,26 @@ const { Content } = await render(entry);
 </div></section>
 </BaseLayout>
 <style>
-  .profile { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 7vw, 6rem); align-items: start; }
+  .profile { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); grid-template-areas: 'aside head' 'aside body'; grid-template-rows: auto 1fr; gap: 0 var(--block-gap); align-items: start; }
+  .profile-head { grid-area: head; padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--ink); }
+  .profile-head h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+  .position { margin: .4rem 0 0; color: var(--grey); font-size: 1.05rem; font-weight: 500; }
+  .profile aside { grid-area: aside; }
+  .profile article { grid-area: body; }
   .portrait { display: block; width: 100%; height: auto; }
-  .cv-button { display: flex; width: 100%; margin-top: 1rem; }
-  .facts { margin: 1.5rem 0 0; border-top: 1px solid var(--ink); }
-  .facts dt { margin-top: 1rem; color: var(--grey); font-size: .88rem; font-weight: 600; }
-  .facts dd { margin: .1rem 0 0; }
+  .cv-button { display: flex; width: 100%; margin-top: .85rem; }
+  .facts { margin: 1.25rem 0 0; border-top: 1px solid var(--ink); }
+  .facts dt { margin-top: .75rem; color: var(--grey); font-size: .85rem; font-weight: 600; }
+  .facts dd { margin: .05rem 0 0; font-size: .95rem; }
   .facts a { color: var(--orange-text); }
   .affiliations, .online-links { list-style: none; margin: .1rem 0 0; padding: 0; }
-  .affiliations li { padding: .3rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; line-height: 1.4; }
+  .affiliations li { padding: .25rem 0; border-bottom: 1px solid var(--rule); font-size: .9rem; line-height: 1.4; }
   .affiliations li:last-child { border-bottom: 0; }
-  .online-links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
-  .prose > :global(p:first-of-type) { font-size: 1.15rem; line-height: 1.55; }
-  .prose :global(h2) { font-size: 1.4rem; letter-spacing: 0; }
-  @media (max-width: 780px) { .profile { grid-template-columns: 1fr; } .profile aside { max-width: 360px; } }
+  .online-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .prose > :global(p:first-of-type) { font-size: 1.1rem; line-height: 1.55; }
+  .prose :global(h3) { font-size: 1.15rem; margin-top: 1.5rem; }
+  @media (max-width: 780px) {
+    .profile { grid-template-columns: 1fr; grid-template-areas: 'head' 'aside' 'body'; grid-template-rows: auto; }
+    .profile aside { max-width: 320px; margin-bottom: 2rem; }
+  }
 </style>
