@@ -21,9 +21,9 @@ const headline = [page.heroTitle, page.heroAccent].filter(Boolean).join(' ');
   <section class="container areas" aria-labelledby="areas-heading">
     <h2 id="areas-heading">{page.areasTitle}</h2>
     <div class="area-grid">
-      {page.areas.map((area: any, index: number) => (
+      {page.areas.map((area: any) => (
         <article>
-          <h3><a href={`/research#area-${index + 1}`}>{area.title}</a></h3>
+          <h3>{area.title}</h3>
           <p>{area.text}</p>
         </article>
       ))}
@@ -59,8 +59,6 @@ const headline = [page.heroTitle, page.heroAccent].filter(Boolean).join(' ');
   .area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); }
   .area-grid article { padding-top: .85rem; border-top: 6px solid var(--orange); }
   .area-grid h3 { font-size: 1.15rem; line-height: 1.3; }
-  .area-grid h3 a { text-decoration: none; }
-  .area-grid h3 a:hover { text-decoration: underline; }
   .area-grid p { margin: 0; color: var(--grey); }
 
   .latest { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem var(--block-gap); padding-top: var(--section-y); }
