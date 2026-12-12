@@ -11,7 +11,7 @@ areas:
   - title: "Emergent reactivity from confined electrons"
     text: "What new reaction chemistry becomes possible when electrons occupy the void spaces of a material?"
   - title: "Material dynamics under extreme conditions"
-    text: "What governs how a material responds to high temperatures and pressures, including the reactions that drive thermal decomposition and pyrolysis?"
+    text: "What governs how materials respond to high temperatures and pressures?"
   - title: "Electron-aware and high-fidelity machine learning models for reactive materials"
     text: "We build machine learning models that predict electronic structure, reach higher fidelity, and capture reactive processes far from equilibrium, supported by open-source infrastructure."
 latestTitle: "News from the group."
