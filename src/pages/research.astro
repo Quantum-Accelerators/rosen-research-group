@@ -13,7 +13,7 @@ const page = (await getEntry('pages', 'research'))!.data as any;
     <div class="area-text">
       <h2 id={`area-${index + 1}-title`}>{area.title}</h2>
       {area.paragraphs.map((text: string) => <p>{text}</p>)}
-      {area.buttonUrl && <a class="button ghost" href={area.buttonUrl}>{area.buttonLabel}</a>}
+      {area.buttonUrl && <a class="button" href={area.buttonUrl}>{area.buttonLabel}</a>}
     </div>
     <figure class="area-image"><img src={area.image} alt={area.imageAlt} loading="lazy" /></figure>
   </section>

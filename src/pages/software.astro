@@ -5,7 +5,7 @@ const page = (await getEntry('pages', 'software'))!.data as any;
 <BaseLayout title={page.title}><PageHero title={page.title} hidden />
 <section class="container org">
   <div><h2>{page.organizationTitle}</h2><p>{page.organizationText}</p></div>
-  <a class="button ghost" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>
+  <a class="button" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>
 </section>
 <section class="container feature rule-top" aria-labelledby="software-heading">
   <figure class="logo-frame"><img src={page.softwareImage} alt={page.softwareImageAlt} /></figure>
@@ -17,13 +17,18 @@ const page = (await getEntry('pages', 'software'))!.data as any;
 </section>
 </BaseLayout>
 <style>
-  .org { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: var(--section-y); padding-bottom: var(--section-y); }
-  .org h2 { margin-bottom: .4rem; }
+  /* Compact layout so the whole page fits on a typical laptop screen at 100% zoom.
+     Body text stays at the site's default size; only spacing, headings and logos shrink. */
+  .org { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: calc(var(--section-y) * .6); padding-bottom: calc(var(--section-y) * .6); }
+  .org h2, .feature h2 { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
+  .org h2 { margin-bottom: .3rem; }
   .org p { margin: 0; color: var(--grey); }
-  .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--block-gap); align-items: center; padding-top: var(--section-y); padding-bottom: var(--section-y); }
-  .feature p { max-width: 52ch; }
+  .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem var(--block-gap); align-items: center; padding-top: calc(var(--section-y) * .6); padding-bottom: calc(var(--section-y) * .6); }
+  .feature h2 { margin-bottom: .6rem; }
+  .feature p { max-width: 52ch; margin: 0 0 .9rem; }
+  .feature .rule-list { margin: 0; }
   /* Logos sit directly on the page: no frame, and kept modest in size. */
   .logo-frame { margin: 0; display: grid; place-items: center; }
-  .logo-frame img { display: block; max-height: 170px; width: auto; max-width: min(100%, 420px); object-fit: contain; mix-blend-mode: multiply; } /* hides the off-white backgrounds baked into the logo files */
-  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .logo-frame { order: -1; justify-items: start; } .logo-frame img { max-height: 130px; } }
+  .logo-frame img { display: block; max-height: 110px; width: auto; max-width: min(100%, 320px); object-fit: contain; mix-blend-mode: multiply; } /* hides the off-white backgrounds baked into the logo files */
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .logo-frame { order: -1; justify-items: start; } .logo-frame img { max-height: 90px; } }
 </style>
