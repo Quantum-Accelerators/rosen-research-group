@@ -16,7 +16,7 @@ crosscutting: Underpinning both questions, we develop electron-aware and
   the computational materials science community.
 areas:
   - label: Research area 01
-    title: Emergent reactivity from void-confined electrons
+    title: Emergent reactivity from confined electrons
     paragraphs:
       - Our group uses quantum-mechanical simulations and machine learning to
         uncover how electrons localized in the void spaces of solid-state
