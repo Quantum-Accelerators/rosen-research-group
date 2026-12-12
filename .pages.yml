@@ -199,6 +199,8 @@ content:
           - { name: path, label: Page path, type: string }
           - { name: date, type: string }
           - { name: text, type: text }
+          - { name: image, type: image, required: false, options: { media: images } }
+          - { name: imageAlt, label: Image description, type: string, required: false, description: "Describe the image for screen reader users (required if an image is added)." }
       - name: publications
         label: Publications
         type: file

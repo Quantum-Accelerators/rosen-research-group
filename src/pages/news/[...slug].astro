@@ -7,9 +7,11 @@ const paragraphs=item.text.split(/\n\n+/).filter(Boolean);
 const toSegments=(p:string)=>{const out:{text:string,href?:string}[]=[];let last=0;for(const m of p.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)){if(m.index!>last)out.push({text:p.slice(last,m.index)});out.push({text:m[1],href:m[2]});last=m.index!+m[0].length}if(last<p.length)out.push({text:p.slice(last)});return out};
 ---
 <BaseLayout title={item.title}><PageHero title={item.title} meta={item.date || item.path.split('/')[2]} />
-<section class="section"><article class="container"><div class="prose news-article">{paragraphs.map((p: string) => <p>{toSegments(p).map(seg => seg.href ? <a href={seg.href}>{seg.text}</a> : seg.text)}</p>)}</div><p class="back"><a class="text-link" href="/news">All news</a></p></article></section>
+<section class="section"><article class="container"><div class="prose news-article">{paragraphs.map((p: string) => <p>{toSegments(p).map(seg => seg.href ? <a href={seg.href}>{seg.text}</a> : seg.text)}</p>)}</div>{item.image && <figure class="news-image"><img src={item.image} alt={item.imageAlt ?? ''} /></figure>}<p class="back"><a class="text-link" href="/news">All news</a></p></article></section>
 </BaseLayout>
 <style>
   .news-article { font-size: clamp(1.1rem, 1.6vw, 1.25rem); line-height: 1.6; }
+  .news-image { margin: 2rem 0 0; }
+  .news-image img { display: block; width: 100%; max-width: 32rem; height: auto; }
   .back { margin-top: 2.5rem; }
 </style>
