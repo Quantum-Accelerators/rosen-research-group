@@ -11,44 +11,47 @@ const formatCitation = (citation: string) => {
   formatted = formatted.replace(/ — (.+)$/, '<span class="publication-note">$1</span>');
   return formatted;
 };
+const groups = [
+  { id: 'submitted', title: 'Submitted articles and preprints', items: submitted },
+  { id: 'published', title: 'Published and in press', items: published },
+];
 ---
 <BaseLayout title="Publications">
   <PageHero title="Publications" />
-  <section class="section white">
+  <section class="section">
     <div class="container">
       <div class="publication-tools">
-        <a class="button" href="https://scholar.google.com/citations?hl=en&user=lHBjgLsAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar ↗</a>
+        <p class="legend">* corresponding author, † equal contribution</p>
+        <a class="button ghost" href="https://scholar.google.com/citations?hl=en&user=lHBjgLsAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar profile ↗</a>
       </div>
-
-      <section class="publication-section" aria-labelledby="submitted-heading">
-        <h2 id="submitted-heading">Submitted Articles and Pre-Prints</h2>
-        <p class="legend"><b>Notation:</b> * corresponding author · † equal contribution</p>
-        <div class="publication-list">
-          {submitted.map((publication) => <article class="publication"><p class="number">{String(publication.number).padStart(2, '0')}</p><h3>{publication.url ? <a href={publication.url}>{publication.title} ↗</a> : publication.title}</h3><p set:html={formatCitation(publication.citation)} /></article>)}
-        </div>
-      </section>
-
-      <section class="publication-section" aria-labelledby="published-heading">
-        <h2 id="published-heading">Published and In Press</h2>
-        <div class="publication-list">
-          {published.map((publication) => <article class="publication"><p class="number">{String(publication.number).padStart(2, '0')}</p><h3>{publication.url ? <a href={publication.url}>{publication.title} ↗</a> : publication.title}</h3><p set:html={formatCitation(publication.citation)} /></article>)}
-        </div>
-      </section>
+      {groups.map((group) => (
+        <section class="publication-section" aria-labelledby={`${group.id}-heading`}>
+          <h2 id={`${group.id}-heading`}>{group.title}</h2>
+          <div class="publication-list">
+            {group.items.map((publication) => (
+              <article class="publication">
+                <p class="number">{publication.number}</p>
+                <div>
+                  <h3>{publication.url ? <a href={publication.url}>{publication.title}</a> : publication.title}</h3>
+                  <p set:html={formatCitation(publication.citation)} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .publication-tools{display:flex;align-items:center;justify-content:center}
-  .legend{margin:-.75rem 0 1.5rem;color:var(--muted);font-size:.85rem}
-  .publication-section{padding-top:clamp(3.5rem,7vw,6rem)}
-  .publication-tools + .publication-section{padding-top:clamp(1.75rem,3vw,2.5rem)}
-  .publication-section h2{font-size:clamp(2.2rem,4vw,4rem);margin-bottom:2rem}
-  .publication-list{border-top:1px solid var(--line)}
-  .publication h3 a{text-decoration-thickness:1px;text-underline-offset:4px}
-  .publication h3 a:hover{color:var(--orange)}
-  .publication :global(sup){font-size:.67em;line-height:0;vertical-align:super;margin-left:.04em}
-  .publication :global(em){font-style:italic;color:var(--ink)}
-  .publication :global(.publication-note){display:block;margin-top:.45rem;color:var(--ink);font-size:.92em;font-weight:500}
+  .publication-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .legend { margin: 0; color: var(--grey); font-size: .93rem; }
+  .publication-section + .publication-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .publication-list { border-top: 1px solid var(--ink); }
+  .publication h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .publication h3 a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+  .publication :global(sup) { font-size: .67em; line-height: 0; vertical-align: super; margin-left: .04em; }
+  .publication :global(em) { font-style: italic; color: var(--ink); }
+  .publication :global(.publication-note) { display: block; margin-top: .35rem; color: var(--ink); font-weight: 600; }
 </style>
-

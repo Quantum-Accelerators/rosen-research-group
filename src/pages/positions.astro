@@ -3,4 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../c
 const page = (await getEntry('pages', 'positions'))!.data as any;
 const opportunities = await Promise.all((await getCollection('opportunities')).sort((a,b)=>a.data.order-b.data.order).map(async entry => ({ entry, Content: (await render(entry)).Content })));
 ---
-<BaseLayout title="Positions"><PageHero title={page.title} intro={page.intro}/><section class="section white"><div class="container opportunities">{opportunities.map(({entry,Content})=><article class="opportunity"><h2>{entry.data.label}</h2><div class="prose"><Content/></div></article>)}</div></section></BaseLayout><style>.opportunities{max-width:900px}.opportunity{padding:3rem 0;border-bottom:1px solid var(--line)}.opportunity:first-child{padding-top:0}.opportunity h2{margin:0 0 1.25rem}</style>
+<BaseLayout title="Positions"><PageHero title={page.title} intro={page.intro} />
+{opportunities.map(({ entry, Content }, index) => (
+  <section class:list={['container', 'opportunity', { 'rule-top': index > 0 }]}>
+    <h2>{entry.data.label}</h2>
+    <div class="prose"><Content /></div>
+  </section>
+))}
+</BaseLayout>
+<style>
+  .opportunity { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .opportunity .prose :global(h3) { font-size: 1.15rem; margin-top: 1.75rem; }
+  .opportunity .prose :global(h3:first-child) { margin-top: 0; }
+  @media (max-width: 800px) { .opportunity { grid-template-columns: 1fr; } }
+</style>

@@ -1,4 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import people from '../data/members.json';
+const photos = [
+  { src: '/images/group-bowling-spring-2026.jpg', alt: 'Rosen Research Group members at a bowling alley', caption: 'Group Bowling Spring 2026' },
+  { src: '/images/group-selfie-january-2026.jpg', alt: 'Rosen Research Group selfie', caption: 'Group selfie (Jan. 2026)' },
+  { src: '/images/group-escape-room-summer-2025.jpeg', alt: 'Rosen Research Group members celebrating an escape room record', caption: 'The group gets the Escape Room record (Summer 2025)' },
+  { src: '/images/first-group-photo-january-2025.jpg', alt: 'The first Rosen Research Group photo', caption: 'First group photo (Jan. 2025)' },
+];
 ---
-<BaseLayout title="Members"><PageHero title="Members"/><section class="section white"><div class="container portrait-grid">{people.map(person=><article class="person"><a class="portrait-link" href={`/people/${person.slug}`}><img src={`/images/${person.image}`} alt={person.name}/></a><h2><a href={`/people/${person.slug}`}>{person.name}</a></h2><p>{person.role}</p></article>)}</div></section><section class="section group-photos"><div class="container"><p class="eyebrow">Group life</p><h2>Group photos</h2><div class="photo-grid"><figure><img src="/images/group-bowling-spring-2026.jpg" alt="Rosen Research Group members at a bowling alley"/><figcaption>Group Bowling Spring 2026</figcaption></figure><figure><img src="/images/group-selfie-january-2026.jpg" alt="Rosen Research Group selfie"/><figcaption>Group selfie (Jan. 2026)</figcaption></figure><figure><img src="/images/group-escape-room-summer-2025.jpeg" alt="Rosen Research Group members celebrating an escape room record"/><figcaption>The group gets the Escape Room record (Summer 2025)</figcaption></figure><figure><img src="/images/first-group-photo-january-2025.jpg" alt="The first Rosen Research Group photo"/><figcaption>First group photo (Jan. 2025)</figcaption></figure></div></div></section></BaseLayout><style>.portrait-link{display:block;overflow:hidden}.portrait-link img{transition:transform .35s ease}.portrait-link:hover img{transform:scale(1.025)}.person h2 a{text-decoration:none}.person h2 a:hover{color:var(--orange)}.group-photos h2{margin-bottom:2rem}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem 1.5rem;align-items:start}.photo-grid figure{margin:0}.photo-grid img{display:block;width:100%;height:auto;border-radius:8px}.photo-grid figcaption{margin-top:.65rem;color:var(--muted);font-size:.9rem}@media(max-width:700px){.photo-grid{grid-template-columns:1fr}}</style>
+<BaseLayout title="Members"><PageHero title="Members" />
+<section class="section"><div class="container portrait-grid">{people.map(person => <article class="person"><a class="portrait-link" href={`/people/${person.slug}`} tabindex="-1" aria-hidden="true"><img src={`/images/${person.image}`} alt="" loading="lazy" /></a><h2><a href={`/people/${person.slug}`}>{person.name}</a></h2><p>{person.role}</p></article>)}</div></section>
+<section class="section group-photos" aria-labelledby="photos-heading"><div class="container rule-top"><h2 id="photos-heading">Group photos</h2><div class="photo-grid">{photos.map(photo => <figure><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{photo.caption}</figcaption></figure>)}</div></div></section>
+</BaseLayout>
+<style>
+  .portrait-link { display: block; }
+  .person h2 a { text-decoration: none; }
+  .person h2 a:hover { text-decoration: underline; }
+  .group-photos { padding-top: 0; }
+  .group-photos .container { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
+  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
+  .photo-grid figure { margin: 0; }
+  .photo-grid img { display: block; width: 100%; height: auto; }
+  .photo-grid figcaption { margin-top: .6rem; color: var(--grey); font-size: .93rem; }
+  @media (max-width: 700px) { .photo-grid { grid-template-columns: 1fr; } }
+</style>

@@ -2,8 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
 const page = (await getEntry('pages', 'software'))!.data as any;
 ---
-<BaseLayout title="Software"><PageHero title={page.title} intro={page.intro}/>
-<section class="org-banner"><div class="container"><div><p class="eyebrow">GitHub organization</p><h2>{page.organizationTitle}</h2><p>{page.organizationText}</p></div><a class="button ghost" href={page.organizationUrl}>@Quantum-Accelerators ↗</a></div></section>
-<section class="section white"><div class="container grid-2"><div class="image-frame software-img"><img src={page.softwareImage} alt={page.softwareImageAlt}/></div><div class="prose"><p class="eyebrow">Open-source software</p><h2>{page.softwareTitle}</h2><p>{page.softwareText}</p><a class="button" href={page.quaccUrl}>View QuAcc on GitHub ↗</a></div></div></section>
-<section class="section"><div class="container grid-2"><div><p class="eyebrow">Open datasets</p><h2>{page.dataTitle}</h2><div class="prose"><ul class="rule-list">{page.datasets.map((dataset:any)=><li><a href={dataset.url}>{dataset.label} ↗</a></li>)}</ul></div></div><div class="image-frame software-img"><img src={page.dataImage} alt={page.dataImageAlt}/></div></div></section></BaseLayout>
-<style>.org-banner{background:#eee8de;color:var(--ink);padding:clamp(2rem,4vw,3.25rem) 0;border-top:1px solid #e2d8c8;border-bottom:1px solid #d8cdbd}.org-banner .container{display:flex;align-items:center;justify-content:space-between;gap:2rem}.org-banner .eyebrow{color:var(--orange);margin-bottom:.45rem}.org-banner h2{font:400 clamp(1.8rem,3vw,2.8rem)/1.1 var(--serif);margin:0}.org-banner p{margin:.35rem 0 0}.org-banner .button.ghost{color:var(--ink);border-color:#837768;background:#fff}.org-banner .button.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.software-img{background:#fff;min-height:360px;display:grid;place-items:center;padding:2rem}.software-img img{object-fit:contain;max-height:320px}@media(max-width:700px){.org-banner .container{align-items:flex-start;flex-direction:column}}</style>
+<BaseLayout title={page.title}><PageHero title={page.title} intro={page.intro} />
+<section class="container org">
+  <div><h2>{page.organizationTitle}</h2><p>{page.organizationText}</p></div>
+  <a class="button ghost" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>
+</section>
+<section class="container feature rule-top" aria-labelledby="software-heading">
+  <figure class="logo-frame"><img src={page.softwareImage} alt={page.softwareImageAlt} /></figure>
+  <div><h2 id="software-heading">{page.softwareTitle}</h2><p>{page.softwareText}</p><a class="button" href={page.quaccUrl}>QuAcc on GitHub ↗</a></div>
+</section>
+<section class="container feature rule-top" aria-labelledby="data-heading">
+  <div><h2 id="data-heading">{page.dataTitle}</h2>{page.dataText && <p>{page.dataText}</p>}<ul class="rule-list">{page.datasets.map((dataset: any) => <li><a class="text-link" href={dataset.url}>{dataset.label} ↗</a></li>)}</ul></div>
+  <figure class="logo-frame"><img src={page.dataImage} alt={page.dataImageAlt} /></figure>
+</section>
+</BaseLayout>
+<style>
+  .org { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .org h2 { margin-bottom: .4rem; }
+  .org p { margin: 0; color: var(--grey); }
+  .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .feature p { max-width: 52ch; }
+  .logo-frame { margin: 0; display: grid; place-items: center; min-height: 300px; padding: 2rem; background: var(--paper); border: 1px solid var(--rule); }
+  .logo-frame img { max-height: 260px; width: auto; max-width: 100%; object-fit: contain; }
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .logo-frame { order: -1; min-height: 220px; } }
+</style>

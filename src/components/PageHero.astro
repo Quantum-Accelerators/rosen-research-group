@@ -1,4 +1,6 @@
 ---
-const { eyebrow='Rosen Research Group', title, intro, showIntro = false } = Astro.props;
+// Page header. `eyebrow` is kept for compatibility with existing content and
+// shown as a plain line under the title instead of a caps label above it.
+const { eyebrow, meta = eyebrow, title, intro, showIntro = false } = Astro.props;
 ---
-<section class="page-hero"><div class="container"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{showIntro && intro && <p class="lede">{intro}</p>}</div></section>
+<header class="page-hero"><div class="container"><h1>{title}</h1>{meta && <p class="meta">{meta}</p>}{showIntro && intro && <p class="lede">{intro}</p>}</div></header>
