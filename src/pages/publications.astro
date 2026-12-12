@@ -17,7 +17,7 @@ const groups = [
 ];
 ---
 <BaseLayout title="Publications">
-  <PageHero title="Publications" />
+  <PageHero title="Publications" hidden />
   <section class="section">
     <div class="container">
       <div class="publication-tools">
@@ -47,7 +47,7 @@ const groups = [
 <style>
   .publication-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .legend { margin: 0; color: var(--grey); font-size: .93rem; }
-  .publication-section + .publication-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .publication-section + .publication-section { margin-top: calc(var(--section-y) * 1.25); }
   .publication-list { border-top: 1px solid var(--ink); }
   .publication h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .publication h3 a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }

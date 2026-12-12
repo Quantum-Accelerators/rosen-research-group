@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../c
 const page = (await getEntry('pages', 'positions'))!.data as any;
 const opportunities = await Promise.all((await getCollection('opportunities')).sort((a,b)=>a.data.order-b.data.order).map(async entry => ({ entry, Content: (await render(entry)).Content })));
 ---
-<BaseLayout title="Positions"><PageHero title={page.title} intro={page.intro} />
+<BaseLayout title="Positions"><PageHero title={page.title} intro={page.intro} hidden />
 {opportunities.map(({ entry, Content }, index) => (
   <section class:list={['container', 'opportunity', { 'rule-top': index > 0 }]}>
     <h2>{entry.data.label}</h2>
@@ -12,7 +12,7 @@ const opportunities = await Promise.all((await getCollection('opportunities')).s
 ))}
 </BaseLayout>
 <style>
-  .opportunity { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .opportunity { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem var(--block-gap); padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .opportunity .prose :global(h3) { font-size: 1.15rem; margin-top: 1.75rem; }
   .opportunity .prose :global(h3:first-child) { margin-top: 0; }
   @media (max-width: 800px) { .opportunity { grid-template-columns: 1fr; } }
