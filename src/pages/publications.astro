@@ -21,12 +21,12 @@ const groups = [
   <section class="section">
     <div class="container">
       <div class="publication-tools">
-        <p class="legend">* corresponding author, † equal contribution</p>
         <a class="button ghost" href="https://scholar.google.com/citations?hl=en&user=lHBjgLsAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar profile ↗</a>
       </div>
       {groups.map((group) => (
         <section class="publication-section" aria-labelledby={`${group.id}-heading`}>
           <h2 id={`${group.id}-heading`}>{group.title}</h2>
+          {group.id === 'submitted' && <p class="legend">* corresponding author, † equal contribution</p>}
           <div class="publication-list">
             {group.items.map((publication) => (
               <article class="publication">
@@ -45,8 +45,8 @@ const groups = [
 </BaseLayout>
 
 <style>
-  .publication-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .legend { margin: 0; color: var(--grey); font-size: .93rem; }
+  .publication-tools { display: flex; justify-content: center; margin-bottom: var(--section-y); }
+  .legend { margin: -.4rem 0 .9rem; color: var(--grey); font-size: .9rem; }
   .publication-section + .publication-section { margin-top: calc(var(--section-y) * 1.25); }
   .publication-list { border-top: 1px solid var(--ink); }
   .publication h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
