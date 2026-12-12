@@ -15,7 +15,7 @@ affiliations:
   - label: "Princeton Materials Institute"
     url: "https://materials.princeton.edu/"
   - label: "Princeton Institute for Computational Science and Engineering"
-    url: "https://researchcomputing.princeton.edu/"
+    url: "https://picscie.princeton.edu/"
   - label: "Center for Statistics and Machine Learning"
     url: "https://csml.princeton.edu/"
   - label: "Andlinger Center for Energy and the Environment"
