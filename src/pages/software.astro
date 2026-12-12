@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
 const page = (await getEntry('pages', 'software'))!.data as any;
 ---
-<BaseLayout title={page.title}><PageHero title={page.title} intro={page.intro} hidden />
+<BaseLayout title={page.title}><PageHero title={page.title} hidden />
 <section class="container org">
   <div><h2>{page.organizationTitle}</h2><p>{page.organizationText}</p></div>
   <a class="button" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>

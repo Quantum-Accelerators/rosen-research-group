@@ -9,7 +9,6 @@ const opportunities = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/opportunities' }),
   schema: z.object({
     label: z.string(),
-    title: z.string(),
     order: z.number(),
   }),
 });

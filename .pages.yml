@@ -31,13 +31,9 @@ content:
         type: file
         path: src/content/pages/home.md
         fields:
-          - { name: heroEyebrow, label: Hero eyebrow, type: string }
           - { name: heroTitle, label: Hero title, type: string }
           - { name: heroAccent, label: Hero accent, type: string }
           - { name: heroIntro, label: Hero introduction, type: text }
-          - { name: researchEyebrow, label: Research eyebrow, type: string }
-          - { name: researchTitle, label: Research title, type: string }
-          - { name: researchText, label: Research summary, type: text }
           - { name: areasTitle, label: Research areas title, type: string }
           - name: areas
             label: Research areas
@@ -48,15 +44,12 @@ content:
               - { name: title, type: string }
               - { name: text, type: text }
           - { name: latestTitle, label: News heading, type: string }
-          - { name: joinTitle, label: Join heading, type: string }
-          - { name: joinText, label: Join text, type: text }
       - name: research
         label: Research page
         type: file
         path: src/content/pages/research.md
         fields:
           - { name: title, type: string }
-          - { name: intro, type: text }
           - { name: approach, type: text }
           - { name: questions, type: text, list: true }
           - { name: crosscutting, type: text }
@@ -65,12 +58,10 @@ content:
             list:
               collapsible: { collapsed: true, summary: "{title}" }
             fields:
-              - { name: label, type: string }
               - { name: title, type: string }
               - { name: paragraphs, type: text, list: true }
               - { name: image, type: image, options: { media: images } }
               - { name: imageAlt, label: Image description, type: string }
-              - { name: theme, type: select, options: { values: [light, dark, white] } }
               - { name: imageFirst, label: Show image first, type: boolean }
       - name: software
         label: Software & data page
@@ -78,7 +69,6 @@ content:
         path: src/content/pages/software.md
         fields:
           - { name: title, type: string }
-          - { name: intro, type: text }
           - { name: organizationTitle, label: Organization title, type: string }
           - { name: organizationText, label: Organization text, type: text }
           - { name: organizationUrl, label: Organization URL, type: string }
@@ -88,7 +78,6 @@ content:
           - { name: softwareImage, label: Software image, type: image, options: { media: images } }
           - { name: softwareImageAlt, label: Software image description, type: string }
           - { name: dataTitle, label: Data title, type: string }
-          - { name: dataText, label: Data text, type: text }
           - name: datasets
             type: object
             list: true
@@ -103,7 +92,6 @@ content:
         path: src/content/pages/teaching.md
         fields:
           - { name: title, type: string }
-          - { name: intro, type: text }
           - name: courses
             type: object
             list:
@@ -137,7 +125,6 @@ content:
         path: src/content/pages/positions.md
         fields:
           - { name: title, type: string }
-          - { name: intro, type: text }
 
   - name: people-content
     label: People
@@ -224,14 +211,13 @@ content:
     path: src/content/opportunities
     filename: "{order}-{primary}.md"
     view:
-      primary: title
-      sort: [order, title]
+      primary: label
+      sort: [order, label]
       default:
         sort: order
         order: asc
     fields:
       - { name: label, type: string }
-      - { name: title, type: string }
       - { name: order, type: number }
       - { name: body, label: Details, type: rich-text }
 
@@ -246,7 +232,6 @@ content:
       - { name: department, type: string }
       - { name: departmentUrl, label: Department URL, type: string }
       - { name: brand, type: string }
-      - { name: footerText, label: Footer text, type: string }
       - { name: address, type: string }
       - { name: githubUrl, label: GitHub URL, type: string }
       - { name: diversityUrl, label: Diversity URL, type: string }

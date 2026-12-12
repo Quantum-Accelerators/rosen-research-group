@@ -3,10 +3,9 @@
 // - `hidden`: for pages reached from the main navigation. The active tab already
 //   shows where you are, so the title is kept only for screen readers (the page
 //   still has one h1 and a <title>, as WCAG expects).
-// - `eyebrow` is kept for compatibility with existing content and is shown as a
-//   plain line under the title.
-const { eyebrow, meta = eyebrow, title, intro, showIntro = false, hidden = false } = Astro.props;
+// - `meta`: an optional line under the title (a member's role, a news date).
+const { meta, title, hidden = false } = Astro.props;
 ---
 {hidden
   ? <h1 class="visually-hidden">{title}</h1>
-  : <header class="page-hero"><div class="container"><h1>{title}</h1>{meta && <p class="meta">{meta}</p>}{showIntro && intro && <p class="lede">{intro}</p>}</div></header>}
+  : <header class="page-hero"><div class="container"><h1>{title}</h1>{meta && <p class="meta">{meta}</p>}</div></header>}

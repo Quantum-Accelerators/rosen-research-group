@@ -52,7 +52,6 @@ p { margin: 0 0 1rem; }
    main navigation have no visible title: the active tab already says where you are. */
 .page-hero { padding: var(--section-y) 0 calc(var(--section-y) * .7); border-bottom: 1px solid var(--ink); }
 .page-hero .meta { margin: .6rem 0 0; color: var(--grey); font-size: 1rem; font-weight: 500; }
-.lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; max-width: 56ch; margin: .75rem 0 0; }
 
 /* Sections: spacing varies with weight, so it is set per section */
 .section { padding: var(--section-y) 0; }
@@ -65,8 +64,6 @@ p { margin: 0 0 1rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li { margin-bottom: .35rem; }
 .prose a, .text-link { color: var(--orange-text); font-weight: 500; }
-
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--block-gap); align-items: start; }
 
 .rule-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
 .rule-list li { border-bottom: 1px solid var(--rule); padding: .7rem 0; }
@@ -84,9 +81,6 @@ p { margin: 0 0 1rem; }
 .button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .button.ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
 .button.ghost:hover { background: var(--ink); color: #fff; }
-
-.image-frame { margin: 0; background: var(--wash); }
-.image-frame img { display: block; width: 100%; height: auto; }
 
 /* People */
 .portrait-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
@@ -114,7 +108,6 @@ p { margin: 0 0 1rem; }
   .portrait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .grid-2 { grid-template-columns: 1fr; }
   .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .news-row { grid-template-columns: 1fr; gap: .2rem; }
   .publication { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .5rem; }

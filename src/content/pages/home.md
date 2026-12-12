@@ -1,11 +1,7 @@
 ---
-heroEyebrow: "Rosen Research Group · Princeton University"
 heroTitle: "Quantum-chemical engineering"
 heroAccent: "and machine learning"
 heroIntro: "We use quantum-mechanical simulations to discover how materials react when pushed to their limits."
-researchEyebrow: "Research program"
-researchTitle: "How materials react when pushed to their limits."
-researchText: "We study the emergent reactivity of confined electrons, the dynamics of materials under extreme conditions, and the electron-aware machine learning models needed to simulate both."
 areasTitle: "Core research areas"
 areas:
   - title: "Emergent reactivity from confined electrons"
@@ -15,7 +11,5 @@ areas:
   - title: "Machine learning models for reactive processes"
     text: "How can we develop higher fidelity and electron-aware machine learning models to model the reactivity of solid-state materials?"
 latestTitle: "News from the group."
-joinTitle: "Work with us."
-joinText: "We welcome prospective graduate students, postdoctoral researchers, and Princeton undergraduates interested in chemical engineering, materials science, and machine learning."
 ---
 

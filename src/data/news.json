@@ -31,7 +31,7 @@
     "image": "/images/aiche-annual-meeting-2026.jpg",
     "imageAlt": "From left to right, Blake, Naisargi, Julia, Anthony, and Andrew stand together wearing conference badges at the AIChE Annual Meeting."
   },
-    {
+  {
     "title": "Anthony competes in the AIChE Chem-E-Car Competition Finals",
     "path": "/news/2026/anthony-competes-chem-e-car",
     "date": "Nov. 8, 2026",
@@ -157,7 +157,7 @@
     "title": "Andrew gives a talk through the Center for Statistics and Machine Learning",
     "path": "/news/2025/andrew-gives-talk-through-center-statistics-and-machine-learning",
     "date": "Oct. 17, 2025",
-    "text": "Andrew gives a talk through the Center for Statistics and Machine Learning\n\nSOURCE\nAndrew Rosen: combining chemistry and machine learning to discover new materials"
+    "text": "Andrew gives a talk through the Center for Statistics and Machine Learning."
   },
   {
     "title": "Hananeh Oliaei joins the group!",
@@ -181,7 +181,7 @@
     "title": "The group sets a new record at the Amazing Escape Room",
     "path": "/news/2025/group-sets-new-record-amazing-escape-room",
     "date": "June 25, 2025",
-    "text": "The Rosen Group gets a new record time at the Amazing Escape Room! 48 minutes, beating the previous (monthly) record of 51 minutes for the “hard”-level room!\n\nThe group gets the Escape Room record (Summer 2025)"
+    "text": "The Rosen Group gets a new record time at the Amazing Escape Room! 48 minutes, beating the previous (monthly) record of 51 minutes for the “hard”-level room!"
   },
   {
     "title": "The group is awarded an NSF grant",
@@ -211,7 +211,7 @@
     "title": "The group is awarded a New Industrial Collaborations Grant",
     "path": "/news/2025/group-awarded-new-industrial-collaborations-grant",
     "date": "May 29, 2025",
-    "text": "The group is awarded a New Industrial Collaborations Grant ($275,000) for a partnership with Meta.\n\nSOURCE\nhttps://research.princeton.edu/news/project-predict-better-battery-materials-aw…"
+    "text": "The group is awarded a New Industrial Collaborations Grant ($275,000) for a partnership with Meta."
   },
   {
     "title": "The group receives an AI4Sci NERSC Award",
@@ -283,31 +283,31 @@
     "title": "Andrew gives an invited seminar at Drexel University",
     "path": "/news/2024/andrew-gives-invited-seminar-drexel-university",
     "date": "Nov. 15, 2024",
-    "text": "Andrew gives an invited seminar in the Department of Chemistry at Drexel University.\n\nSOURCE\nhttps://drexel.edu/coas/academics/departments-centers/chemistry/events/details/…"
+    "text": "Andrew gives an invited seminar in the Department of Chemistry at Drexel University."
   },
   {
     "title": "Andrew gives an invited seminar at Rutgers University - Newark",
     "path": "/news/2024/andrew-gives-invited-seminar-rutgers-university-newark",
     "date": "Oct. 18, 2024",
-    "text": "Andrew gives an invited seminar entitled “Discovering Unique Electronic Structure Properties in Solid-State Materials via High-Throughput Simulation” at Rutgers University - Newark in the Department of Physics.\n\nSOURCE\nhttps://sasn.rutgers.edu/sites/default/files/2024-10/Discovering%20Unique%20Ele…"
+    "text": "Andrew gives an invited seminar entitled “Discovering Unique Electronic Structure Properties in Solid-State Materials via High-Throughput Simulation” at Rutgers University - Newark in the Department of Physics."
   },
   {
     "title": "Andrew gives an invited talk at the AI for Multidisciplinary Exploration and Discovery Workshop",
     "path": "/news/2024/andrew-gives-invited-talk-ai-multidisciplinary-exploration-and-discovery-workshop",
     "date": "Oct. 11, 2024",
-    "text": "Andrew gave a talk entitled “Accessible and Interoperable Computational Workflows to Satisfy the Data-Hungry Machines” at the AI for Multidisciplinary Exploration and Discovery (AIMED) workshop on heterogeneous catalysis.\n\nSOURCE\nhttps://aimedx.github.io/hetcat/"
+    "text": "Andrew gave a talk entitled “Accessible and Interoperable Computational Workflows to Satisfy the Data-Hungry Machines” at the [AI for Multidisciplinary Exploration and Discovery (AIMED) workshop on heterogeneous catalysis](https://aimedx.github.io/hetcat/)."
   },
   {
     "title": "Andrew gives an invited seminar at the Penn Institute for Computational Science",
     "path": "/news/2024/andrew-gives-invited-seminar-penn-institute-computational-science",
     "date": "Sept. 27, 2024",
-    "text": "Andrew gives a talk entitled “Combining High-Throughput Workflows, Quantum Chemistry, and AI for the Discovery of Tunable Materials with Unprecedented Properties” at the Penn Institute for Computational Science\n\nSOURCE\nhttps://events.seas.upenn.edu/event/andrew-rosen-combining-high-throughput-work…"
+    "text": "Andrew gives a talk entitled “Combining High-Throughput Workflows, Quantum Chemistry, and AI for the Discovery of Tunable Materials with Unprecedented Properties” at the Penn Institute for Computational Science."
   },
   {
     "title": "Andrew gives a lightning talk at ParslFest 2024",
     "path": "/news/2024/andrew-gives-lightning-talk-parslfest-2024",
     "date": "Sept. 26, 2024",
-    "text": "Andrew gave a talk entitled “The Quantum Accelerator: Accessible and Scalable Materials Science Workflows” at ParslFest 2024\n\n \n\nSOURCE\nhttps://parsl-project.org/parslfest/parslfest2024.html"
+    "text": "Andrew gave a talk entitled “The Quantum Accelerator: Accessible and Scalable Materials Science Workflows” at [ParslFest 2024](https://parsl-project.org/parslfest/parslfest2024.html)."
   },
   {
     "title": "Aryan Saha joins the group!",
@@ -325,18 +325,18 @@
     "title": "Our Code Quacc Has Been Highlighted in Several Blog Posts",
     "path": "/news/2023/our-code-quacc-has-been-highlighted-several-blog-posts",
     "date": "Nov. 30, 2023",
-    "text": "Our high-throughput computational materials science code quacc was highlighted in multiple blog posts:\n\nDemocratizing High Throughput Comp. Chem.\nUse the Quantum Accelerator to improve your DFT calculations\nPassing Complex Data Structures in Computational Workflows – A Big Problem with a Simple Solution\nSOURCE\nDemocratizing High Throughput Comp. Chem."
+    "text": "Our high-throughput computational materials science code quacc was highlighted in multiple blog posts:\n\nDemocratizing High Throughput Comp. Chem.\nUse the Quantum Accelerator to improve your DFT calculations\nPassing Complex Data Structures in Computational Workflows – A Big Problem with a Simple Solution"
   },
   {
     "title": "Andrew is Quoted in Science Magazine on New Materials Discovery Efforts",
     "path": "/news/2023/andrew-quoted-science-magazine-new-materials-discovery-efforts",
     "date": "Nov. 29, 2023",
-    "text": "Andrew was recently quoted in Science about a new AI-guided materials discovery paper led by Google DeepMind. The future for computational materials science is looking brighter than ever!\n\nSOURCE\nMaterials-predicting AI from DeepMind could revolutionize electronics, batterie…"
+    "text": "Andrew was recently quoted in Science about a new AI-guided materials discovery paper led by Google DeepMind. The future for computational materials science is looking brighter than ever!"
   },
   {
     "title": "Andrew is appointed Assistant Professor of Chemical and Biological Engineering",
     "path": "/news/2023/andrew-appointed-assistant-professor-chemical-and-biological-engineering",
     "date": "May 30, 2023",
-    "text": "Andrew is appointed Assistant Professor in the Department of Chemical and Biological Engineering, effective August 1, 2024!\n\nSOURCE\nhttps://dof.princeton.edu/news/2023/board-approves-16-faculty-appointments-0"
+    "text": "Andrew is [appointed Assistant Professor](https://dof.princeton.edu/news/2023/board-approves-16-faculty-appointments-0) in the Department of Chemical and Biological Engineering, effective August 1, 2024!"
   }
 ]

@@ -1,7 +1,5 @@
 ---
 title: Research
-intro: We develop and leverage computational methods to discover how materials
-  react when pushed to their limits.
 approach: We develop and leverage computational methods to discover how
   materials react when pushed to their limits. Our research program is
   organized around two major questions.
@@ -15,8 +13,7 @@ crosscutting: Underpinning both questions, we develop electron-aware and
   open-source infrastructure needed for accurate and reliable simulation across
   the computational materials science community.
 areas:
-  - label: Research area 01
-    title: Emergent reactivity from confined electrons
+  - title: Emergent reactivity from confined electrons
     paragraphs:
       - Our group uses quantum-mechanical simulations and machine learning to
         uncover how electrons localized in the void spaces of solid-state
@@ -27,10 +24,8 @@ areas:
         strong chemical bonds at mild conditions.
     image: /images/electronic-states.png
     imageAlt: Electronic states in a porous solid-state material
-    theme: light
     imageFirst: true
-  - label: Research area 02
-    title: Material dynamics under extreme conditions
+  - title: Material dynamics under extreme conditions
     paragraphs:
       - We are developing and applying computational methods to uncover how
         solid-state materials behave when pushed beyond their limits. Building
@@ -40,10 +35,8 @@ areas:
         pyrolysis as well as the factors governing phase stability.
     image: /images/research-cover.png
     imageAlt: Atomistic simulation of solid-state material stability
-    theme: dark
     imageFirst: false
-  - label: Research area 03
-    title: High-fidelity machine learning models for reactive processes
+  - title: High-fidelity machine learning models for reactive processes
     paragraphs:
       - Machine learning models extend quantum-mechanical accuracy toward
         larger length and time scales, but describing reactive materials
@@ -53,6 +46,5 @@ areas:
         approaches for modeling reactive processes far from equilibrium.
     image: /images/computational-science.png
     imageAlt: Computational materials science workflow
-    theme: white
     imageFirst: true
 ---
