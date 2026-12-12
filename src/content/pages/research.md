@@ -34,8 +34,8 @@ areas:
         capturing the complex reaction dynamics of thermal decomposition and
         pyrolysis as well as the factors governing phase stability.
     image: /images/research-cover.png
-    imageAlt: Atomistic simulation of a crystalline material that loses its
-      ordered structure at high temperature and forms atomic clusters
+    imageAlt: Illustration of porous crystalline framework materials, some
+      studded with glowing yellow atoms, floating in a deep blue space
     imageFirst: false
   - title: High-fidelity machine learning models for reactive processes
     paragraphs:
