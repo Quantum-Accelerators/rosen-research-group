@@ -22,7 +22,8 @@ const page = (await getEntry('pages', 'software'))!.data as any;
   .org p { margin: 0; color: var(--grey); }
   .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--block-gap); align-items: center; padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .feature p { max-width: 52ch; }
-  .logo-frame { margin: 0; display: grid; place-items: center; min-height: 300px; padding: 2rem; background: var(--paper); border: 1px solid var(--rule); }
-  .logo-frame img { max-height: 260px; width: auto; max-width: 100%; object-fit: contain; }
-  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .logo-frame { order: -1; min-height: 220px; } }
+  /* Logos sit directly on the page: no frame, and kept modest in size. */
+  .logo-frame { margin: 0; display: grid; place-items: center; }
+  .logo-frame img { display: block; max-height: 170px; width: auto; max-width: min(100%, 420px); object-fit: contain; mix-blend-mode: multiply; } /* hides the off-white backgrounds baked into the logo files */
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .logo-frame { order: -1; justify-items: start; } .logo-frame img { max-height: 130px; } }
 </style>
