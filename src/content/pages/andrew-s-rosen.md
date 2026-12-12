@@ -1,7 +1,7 @@
 ---
 name: "Andrew S. Rosen"
 eyebrow: "Principal investigator"
-intro: "Assistant Professor of Chemical and Biological Engineering at Princeton University."
+intro: "Assistant Professor of Chemical and Biological Engineering"
 image: "/images/andrew-rosen.jpg"
 office: "CBE, Rm. F292"
 phone: "609-258-6154"

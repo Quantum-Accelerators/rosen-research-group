@@ -8,8 +8,8 @@ approach: We develop and leverage computational methods to discover how
 questions:
   - What new reaction chemistry becomes possible when electrons occupy the
     void spaces of a material?
-  - What governs how materials respond to extreme conditions, such as high
-    temperatures and pressures?
+  - How do materials respond to extreme conditions, such as high temperatures
+    and pressures?
 crosscutting: Underpinning both questions, we develop electron-aware and
   high-fidelity machine learning models for reactive materials, along with the
   open-source infrastructure needed for accurate and reliable simulation across
