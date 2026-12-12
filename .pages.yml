@@ -160,7 +160,12 @@ content:
             fields:
               - { name: name, type: string }
               - { name: url, label: URL, type: string }
-          - { name: affiliations, type: string, list: true }
+          - name: affiliations
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: url, label: URL, type: string }
           - name: links
             type: object
             list: true
