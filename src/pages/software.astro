@@ -12,7 +12,7 @@ const page = (await getEntry('pages', 'software'))!.data as any;
   <div><h2 id="software-heading">{page.softwareTitle}</h2><p>{page.softwareText}</p><a class="button" href={page.quaccUrl}>QuAcc on GitHub ↗</a></div>
 </section>
 <section class="container feature rule-top" aria-labelledby="data-heading">
-  <div><h2 id="data-heading">{page.dataTitle}</h2>{page.dataText && <p>{page.dataText}</p>}<ul class="rule-list">{page.datasets.map((dataset: any) => <li><a class="text-link" href={dataset.url}>{dataset.label} ↗</a></li>)}</ul></div>
+  <div><h2 id="data-heading">{page.dataTitle}</h2><ul class="rule-list">{page.datasets.map((dataset: any) => <li><a class="text-link" href={dataset.url}>{dataset.label} ↗</a></li>)}</ul></div>
   <figure class="logo-frame"><img src={page.dataImage} alt={page.dataImageAlt} /></figure>
 </section>
 </BaseLayout>

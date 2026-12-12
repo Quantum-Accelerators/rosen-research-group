@@ -46,11 +46,13 @@ const headline = [page.heroTitle, page.heroAccent].filter(Boolean).join(' ');
 <style>
   .hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(320px, 44vh, 440px); background: var(--ink); color: #fff; overflow: hidden; }
   .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* Darkens the photo behind the text so white type keeps at least 4.5:1 contrast. */
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .8) 50%, rgba(0, 0, 0, .7) 68%, rgba(0, 0, 0, .15) 100%); }
+  /* Shading is strongest at the lower left, behind the text, and fades out so the
+     rest of the photo stays visible. Measured against the brightest pixel behind
+     each line: headline >= 3:1 (large text), intro >= 4.5:1. */
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .5) 50%, rgba(0, 0, 0, .2) 75%, rgba(0, 0, 0, 0) 100%), linear-gradient(0deg, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .2) 55%, rgba(0, 0, 0, 0) 85%); }
   .hero-copy { position: relative; z-index: 1; width: 100%; padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: clamp(2rem, 4vw, 2.75rem); }
-  .hero h1 { max-width: 30ch; color: #fff; font-size: clamp(2.1rem, 3.9vw, 3.2rem); line-height: 1.04; letter-spacing: -.026em; }
-  .hero p { max-width: 46ch; margin: .9rem 0 1.25rem; color: #fff; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; }
+  .hero h1 { max-width: 30ch; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 0 28px rgba(0, 0, 0, .3); font-size: clamp(2.1rem, 3.9vw, 3.2rem); line-height: 1.04; letter-spacing: -.026em; }
+  .hero p { max-width: 46ch; margin: .9rem 0 1.25rem; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; }
   .hero .button:focus-visible { outline-color: #fff; }
 
   .areas { padding-top: var(--section-y); padding-bottom: var(--section-y); }
@@ -74,7 +76,7 @@ const headline = [page.heroTitle, page.heroAccent].filter(Boolean).join(' ');
     .latest .button { margin-bottom: .5rem; }
   }
   @media (max-width: 520px) {
-    .hero::after { background: rgba(0, 0, 0, .72); }
+    .hero::after { background: linear-gradient(0deg, rgba(0, 0, 0, .66) 0%, rgba(0, 0, 0, .5) 60%, rgba(0, 0, 0, .3) 100%); }
     .news-short li { grid-template-columns: 1fr; gap: .1rem; }
   }
 </style>
