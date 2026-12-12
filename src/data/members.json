@@ -33,6 +33,28 @@
     "image": "blake-dallmann.jpg"
   },
   {
+    "slug": "alessandro-damico",
+    "name": "Alessandro d’Amico",
+    "role": "Graduate Student (G1)",
+    "affiliation": "Chemical and Biological Engineering",
+    "email": "ad5905@princeton.edu",
+    "about": [
+      "B.S. Chemical Engineering, Case Western Reserve University"
+    ],
+    "image": "alessandro-damico.jpg"
+  },
+  {
+    "slug": "andrew-fadgen",
+    "name": "Andrew Fadgen",
+    "role": "Graduate Student (G1)",
+    "affiliation": "Chemical and Biological Engineering",
+    "email": "af4939@princeton.edu",
+    "about": [
+      "B.S. Chemistry, St. Joseph’s University"
+    ],
+    "image": "andrew-fadgen.jpg"
+  },
+  {
     "slug": "isabella-furrick",
     "name": "Isabella Furrick",
     "role": "Graduate Student (G2)",
@@ -77,6 +99,17 @@
       "Ph.D. Mechanical Engineering, University of Illinois Urbana-Champaign"
     ],
     "image": "hananeh-oliaei.jpg"
+  },
+  {
+    "slug": "shinyoung-park",
+    "name": "Shinyoung Park",
+    "role": "Graduate Student (G1)",
+    "affiliation": "Chemical and Biological Engineering",
+    "email": "sp9887@princeton.edu",
+    "about": [
+      "B.S. Chemistry, Korea Advanced Institute of Science and Technology (KAIST)"
+    ],
+    "image": "shinyoung-park.jpg"
   },
   {
     "slug": "aryan-saha",
