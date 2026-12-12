@@ -1,6 +1,5 @@
 ---
 label: "Graduate students"
-title: "Build a research path across disciplines."
 order: 1
 ---
 

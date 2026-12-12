@@ -1,6 +1,5 @@
 ---
 label: "Postdoctoral researchers"
-title: "Bring an ambitious computational idea."
 order: 2
 ---
 

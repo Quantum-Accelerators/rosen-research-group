@@ -1,6 +1,5 @@
 ---
 title: "Teaching"
-intro: "Courses that connect the foundations of chemical engineering with modern computational materials discovery."
 courses:
   - code: "CBE 423 / MSE 423"
     semesters: "Spring 2026, Spring 2027"

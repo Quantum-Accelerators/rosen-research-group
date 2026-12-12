@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro'; import news from '../../data/news.json';
 ---
-<BaseLayout title="News"><PageHero hidden title="News" intro="Awards, publications, talks, new group members, and moments from life in the Rosen Research Group." />
+<BaseLayout title="News"><PageHero hidden title="News" />
 <section class="section"><div class="container"><ul class="news-list">{news.map(item => <li><a class="news-row" href={item.path}><span class="date">{item.date || item.path.split('/')[2]}</span><h2>{item.title}</h2></a></li>)}</ul></div></section>
 </BaseLayout>

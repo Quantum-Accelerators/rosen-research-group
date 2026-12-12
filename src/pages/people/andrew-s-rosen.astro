@@ -19,7 +19,7 @@ const { Content } = await render(entry);
       <dt>Phone</dt><dd><a href={`tel:${page.phone}`}>{page.phone}</a></dd>
       <dt>Email</dt><dd><a href={`mailto:${page.email}`}>{page.email}</a></dd>
       <dt>Assistant</dt><dd><a href={page.assistant.url}>{page.assistant.name} ↗</a></dd>
-      <dt>Affiliations</dt><dd><ul class="affiliations">{page.affiliations.map((affiliation: any) => typeof affiliation === 'string' ? <li>{affiliation}</li> : <li>{affiliation.url ? <a href={affiliation.url}>{affiliation.label}</a> : affiliation.label}</li>)}</ul></dd>
+      <dt>Affiliations</dt><dd><ul class="affiliations">{page.affiliations.map((affiliation: any) => <li>{affiliation.url ? <a href={affiliation.url}>{affiliation.label}</a> : affiliation.label}</li>)}</ul></dd>
       <dt>Online</dt><dd><ul class="online-links">{page.links.map((link: any) => <li><a href={link.url}>{link.label} ↗</a></li>)}</ul></dd>
     </dl>
   </aside>

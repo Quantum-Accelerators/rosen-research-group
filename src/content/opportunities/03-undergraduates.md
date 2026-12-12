@@ -1,6 +1,5 @@
 ---
 label: "Undergraduates"
-title: "Start doing research at Princeton."
 order: 3
 ---
 
