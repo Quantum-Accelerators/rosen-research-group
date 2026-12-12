@@ -46,6 +46,7 @@ areas:
         potentials that reach higher fidelity with respect to experiment, and
         approaches for modeling reactive processes far from equilibrium.
     image: /images/computational-science.png
-    imageAlt: Computational materials science workflow
+    imageAlt: Retro computer whose screen shows a burst of light in space,
+      under the caption "Can DFT simulate this?"
     imageFirst: true
 ---
