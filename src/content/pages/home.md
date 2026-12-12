@@ -2,7 +2,7 @@
 heroEyebrow: "Rosen Research Group · Princeton University"
 heroTitle: "Quantum-chemical engineering"
 heroAccent: "and machine learning"
-heroIntro: "We are quantum-chemical engineers using and developing computational methods to discover how materials react when pushed to their limits."
+heroIntro: "We use quantum-mechanical simulations to discover how materials react when pushed to their limits."
 researchEyebrow: "Research program"
 researchTitle: "How materials react when pushed to their limits."
 researchText: "We study the emergent reactivity of confined electrons, the dynamics of materials under extreme conditions, and the electron-aware machine learning models needed to simulate both."
