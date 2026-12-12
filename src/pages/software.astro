@@ -5,7 +5,7 @@ const page = (await getEntry('pages', 'software'))!.data as any;
 <BaseLayout title={page.title}><PageHero title={page.title} intro={page.intro} hidden />
 <section class="container org">
   <div><h2>{page.organizationTitle}</h2><p>{page.organizationText}</p></div>
-  <a class="button ghost" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>
+  <a class="button" href={page.organizationUrl}>@Quantum-Accelerators on GitHub ↗</a>
 </section>
 <section class="container feature rule-top" aria-labelledby="software-heading">
   <figure class="logo-frame"><img src={page.softwareImage} alt={page.softwareImageAlt} /></figure>
