@@ -51,9 +51,9 @@ areas:
         models that predict electronic structure, machine-learned interatomic
         potentials that reach higher fidelity with respect to experiment, and
         approaches for modeling reactive processes far from equilibrium.
-      - These efforts are supported by open-source infrastructure, including
-        the QuAcc workflow engine, that makes our simulations reproducible and
-        available to the broader materials modeling community.
+      - These efforts are supported by open-source infrastructure that makes our
+        simulations reproducible and available to the broader materials
+        modeling community.
     image: /images/computational-science.png
     imageAlt: Computational materials science workflow
     theme: white
