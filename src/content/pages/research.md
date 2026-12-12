@@ -43,8 +43,7 @@ areas:
     theme: dark
     imageFirst: false
   - label: Research area 03
-    title: Electron-aware and high-fidelity machine learning models for reactive
-      materials
+    title: High-fidelity machine learning models for reactive processes
     paragraphs:
       - Machine learning models extend quantum-mechanical accuracy toward
         larger length and time scales, but describing reactive materials
