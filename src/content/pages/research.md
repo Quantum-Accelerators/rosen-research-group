@@ -1,10 +1,10 @@
 ---
 title: Research
-intro: We are quantum-chemical engineers using and developing computational
-  methods to discover how materials react when pushed to their limits.
-approach: We are quantum-chemical engineers using and developing computational
-  methods to discover how materials react when pushed to their limits. Our
-  research program is organized around two major questions.
+intro: We develop and leverage computational methods to discover how materials
+  react when pushed to their limits.
+approach: We develop and leverage computational methods to discover how
+  materials react when pushed to their limits. Our research program is
+  organized around two major questions.
 questions:
   - What new reaction chemistry becomes possible when electrons occupy the
     void spaces of a material?
