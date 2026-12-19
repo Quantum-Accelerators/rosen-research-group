@@ -1,5 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import people from '../data/members.json';
+import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import people from '../data/members.json'; import alumni from '../data/alumni.json';
+const isUndergrad = (person: { role: string }) => person.role.startsWith('Undergraduate');
+const researchers = people.filter(person => !isUndergrad(person));
+const undergraduates = people.filter(isUndergrad);
 const photos = [
   { src: '/images/group-bowling-spring-2026.jpg', alt: 'Rosen Research Group members at a bowling alley', caption: 'Group Bowling Spring 2026' },
   { src: '/images/group-selfie-january-2026.jpg', alt: 'Rosen Research Group selfie', caption: 'Group selfie (Jan. 2026)' },
@@ -8,13 +11,25 @@ const photos = [
 ];
 ---
 <BaseLayout title="Members"><PageHero title="Members" hidden />
-<section class="section"><div class="container portrait-grid">{people.map(person => <article class="person"><a class="portrait-link" href={`/people/${person.slug}`} tabindex="-1" aria-hidden="true"><img src={`/images/${person.image}`} alt="" loading="lazy" /></a><h2><a href={`/people/${person.slug}`}>{person.name}</a></h2><p>{person.role}</p></article>)}</div></section>
+<section class="section"><div class="container portrait-grid">{researchers.map(person => <article class="person"><a class="portrait-link" href={`/people/${person.slug}`} tabindex="-1" aria-hidden="true"><img src={`/images/${person.image}`} alt="" loading="lazy" /></a><h2><a href={`/people/${person.slug}`}>{person.name}</a></h2><p>{person.role}</p></article>)}</div></section>
+{undergraduates.length > 0 && <section class="section undergraduates" aria-labelledby="undergraduates-heading"><div class="container rule-top"><h2 id="undergraduates-heading">Undergraduates</h2><div class="portrait-grid">{undergraduates.map(person => <article class="person"><a class="portrait-link" href={`/people/${person.slug}`} tabindex="-1" aria-hidden="true"><img src={`/images/${person.image}`} alt="" loading="lazy" /></a><h3><a href={`/people/${person.slug}`}>{person.name}</a></h3><p>{person.role}</p></article>)}</div></div></section>}
+{alumni.length > 0 && <section class="section alumni" aria-labelledby="alumni-heading"><div class="container rule-top"><h2 id="alumni-heading">Alumni</h2><ul class="alumni-list">{alumni.map(alum => <li><span class="alum-name">{alum.name}</span>{alum.role && <span class="alum-role">{alum.role}</span>}</li>)}</ul></div></section>}
 <section class="section group-photos" aria-labelledby="photos-heading"><div class="container rule-top"><h2 id="photos-heading">Group photos</h2><div class="photo-grid">{photos.map(photo => <figure><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{photo.caption}</figcaption></figure>)}</div></div></section>
 </BaseLayout>
 <style>
   .portrait-link { display: block; }
-  .person h2 a { text-decoration: none; }
-  .person h2 a:hover { text-decoration: underline; }
+  .person :is(h2, h3) a { text-decoration: none; }
+  .person :is(h2, h3) a:hover { text-decoration: underline; }
+  .undergraduates { padding-top: 0; }
+  .undergraduates .container { padding-top: var(--section-y); }
+  .undergraduates > .container > h2 { margin-bottom: 1.5rem; }
+  .person h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin: .6rem 0 .1rem; }
+  .alumni { padding-top: 0; }
+  .alumni .container { padding-top: var(--section-y); }
+  .alumni-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+  .alum-name { display: block; font-weight: 700; }
+  .alum-role { display: block; color: var(--grey); font-size: .88rem; line-height: 1.4; }
+  @media (max-width: 700px) { .alumni-list { grid-template-columns: 1fr; } }
   .group-photos { padding-top: 0; }
   .group-photos .container { padding-top: var(--section-y); }
   .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }

@@ -175,6 +175,15 @@ content:
           - { name: email, type: string, required: false }
           - { name: about, type: string, list: true, required: false }
           - { name: image, label: Image filename, type: string, description: "Filename from public/images (for example, jane-doe.jpg). Upload new files in Site images first." }
+      - name: alumni
+        label: Alumni
+        type: file
+        path: src/data/alumni.json
+        format: json
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: role, type: string, description: "For example, Undergraduate (JIW ’26) or Ph.D. ’29." }
 
   - name: updates
     label: News & publications
