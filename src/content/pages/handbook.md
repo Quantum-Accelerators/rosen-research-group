@@ -20,7 +20,7 @@ values:
       tolerated. We are also respectful of each other's time, which we are
       mindful of in our day-to-day interactions.
   - title: Honest communication
-    text: We value honesty and direct communication. It’s okay to be wrong and make
+    text: We value honest communication. It’s okay to be wrong and make
       mistakes! Being open to feedback, acknowledging errors, and growing from
       them is important to the practice of science and being human.
   - title: Asking for help
