@@ -14,7 +14,7 @@ navigation:
   - { label: "Prof. Rosen", url: "/people/andrew-s-rosen" }
   - { label: "Members", url: "/members" }
   - { label: "Publications", url: "/publications" }
-  - { label: "Software", url: "/software" }
+  - { label: "Resources", url: "/resources" }
   - { label: "Handbook", url: "/handbook" }
   - { label: "Teaching", url: "/teaching" }
   - { label: "Positions", url: "/positions" }
