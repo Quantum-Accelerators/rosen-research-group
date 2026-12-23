@@ -1,5 +1,5 @@
 ---
-title: "Software & data"
+title: "Resources"
 organizationTitle: "Quantum-Accelerators on GitHub"
 organizationText: "Explore all software developed and maintained by the Rosen Research Group."
 organizationUrl: "https://github.com/Quantum-Accelerators"

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
-const page = (await getEntry('pages', 'software'))!.data as any;
+const page = (await getEntry('pages', 'resources'))!.data as any;
 ---
 <BaseLayout title={page.title}><PageHero title={page.title} hidden />
 <section class="container org">

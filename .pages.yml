@@ -63,10 +63,10 @@ content:
               - { name: image, type: image, options: { media: images } }
               - { name: imageAlt, label: Image description, type: string }
               - { name: imageFirst, label: Show image first, type: boolean }
-      - name: software
-        label: Software & data page
+      - name: resources
+        label: Resources page
         type: file
-        path: src/content/pages/software.md
+        path: src/content/pages/resources.md
         fields:
           - { name: title, type: string }
           - { name: organizationTitle, label: Organization title, type: string }
