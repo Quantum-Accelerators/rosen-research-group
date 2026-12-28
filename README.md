@@ -37,7 +37,7 @@ The production preview serves the site from the root path. The generated site is
 Most updates do not require editing Astro components:
 
 - `src/content/pages/` contains page copy and shared site settings.
-- `src/content/opportunities/` contains graduate, postdoctoral, and undergraduate opportunities.
+- `src/content/opportunities/` contains graduate, postdoctoral, undergraduate, and high school opportunities.
 - `src/data/members.json` contains group-member profiles.
 - `src/data/publications.json` contains publications.
 - `src/data/news.json` contains news items.
