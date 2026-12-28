@@ -9,5 +9,5 @@ Projects are regularly available for Princeton undergraduates, often for course 
 
 ### Students from other institutions
 
-There are no openings for undergraduates outside of Princeton.
+There are no openings for undergraduates outside of Princeton. Students from other institutions who are interested in materials research are encouraged to apply to the [Princeton MRSEC Research Experience for Undergraduates (REU)](https://mrsec.princeton.edu/reu), a summer research program.
 
